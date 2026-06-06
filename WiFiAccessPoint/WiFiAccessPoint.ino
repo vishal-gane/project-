@@ -21,8 +21,8 @@
 #endif
 
 // Set these to your desired credentials.
-const char *ssid = "yourAP";
-const char *password = "yourPassword";
+const char *ssid = "LALITA";
+const char *password = "12345678";
 
 NetworkServer server(80);
 
@@ -51,7 +51,17 @@ void loop() {
   NetworkClient client = server.accept();  // listen for incoming clients
 
   if (client) {                     // if you get a client,
-    Serial.println("New Client.");  // print a message out the serial port
+    Serial.println("New Client."); 
+    Serial.println("[WiFi] Blinking LED!");
+        digitalWrite(LED_BUILTIN, HIGH);  // change state of the LED by setting the pin to the HIGH voltage level
+        delay(200);                      // wait for a second
+        digitalWrite(LED_BUILTIN, LOW);   // change state of the LED by setting the pin to the LOW voltage level
+        delay(200); 
+        digitalWrite(LED_BUILTIN, HIGH);  // change state of the LED by setting the pin to the HIGH voltage level
+        delay(200);                      // wait for a second
+        digitalWrite(LED_BUILTIN, LOW);   // change state of the LED by setting the pin to the LOW voltage level
+        delay(200);  
+
     String currentLine = "";        // make a String to hold incoming data from the client
     while (client.connected()) {    // loop while the client's connected
       if (client.available()) {     // if there's bytes to read from the client,
@@ -97,3 +107,4 @@ void loop() {
     Serial.println("Client Disconnected.");
   }
 }
+
